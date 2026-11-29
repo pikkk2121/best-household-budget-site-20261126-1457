@@ -1,23 +1,31 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AnggaranKu — Anggaran Rumah Tangga Keluarga Santoso</title>
-<meta name="description" content="AnggaranKu: situs anggaran rumah tangga Keluarga Santoso — dasbor, transaksi, anggaran per kategori, tabungan, dan laporan 6 bulan. Semua angka dihitung dari transaksi yang tercatat.">
+<title>AnggaranKu — Household Budget for the Santoso Family</title>
+<meta name="description" content="AnggaranKu: the Santoso family's household budget site — dashboard, transactions, budgets per category and per family member, bills, a cost calculator, savings goals, and a 6-month report. Every figure is calculated from the recorded transactions.">
 <link rel="stylesheet" href="./style.css">
+<script>
+  // Apply the saved colour scheme before first paint (no flash).
+  try {
+    var s = JSON.parse(localStorage.getItem('anggaranku-v1') || '{}');
+    if (s.theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  } catch (e) { /* first run: light mode */ }
+</script>
 </head>
 <body>
 <header class="topbar">
   <div class="wrap topbar-in">
-    <a class="brand" href="#/">💰 AnggaranKu</a>
-    <nav id="nav" aria-label="Navigasi utama"></nav>
+    <a class="brand" href="#/">AnggaranKu</a>
+    <nav id="nav" aria-label="Main navigation"></nav>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode"></button>
   </div>
 </header>
 <main id="view" class="wrap"></main>
 <footer class="wrap footer">
-  <p><strong>AnggaranKu</strong> — dibuat untuk Keluarga Santoso, Jakarta Selatan. Data bulan November 2026; semua angka dihitung dari transaksi yang tercatat di halaman Transaksi. Situs ini berjalan sepenuhnya dari file statis, tanpa koneksi internet.</p>
-  <p><a href="#/">Dasbor</a> · <a href="#/transaksi">Transaksi</a> · <a href="#/anggaran">Anggaran</a> · <a href="#/kategori">Kategori</a> · <a href="#/tabungan">Tabungan</a> · <a href="#/laporan">Laporan</a></p>
+  <p><strong>AnggaranKu</strong> — made for the Santoso Family, South Jakarta. Data for November 2026; every figure is calculated from the transactions recorded on the Transactions page. Your changes (added transactions, bill payments, dark mode) are saved in this browser. The site runs entirely from static files, with no internet connection.</p>
+  <p><a href="#/">Dashboard</a> · <a href="#/transaksi">Transactions</a> · <a href="#/anggaran">Budget</a> · <a href="#/kategori">Categories</a> · <a href="#/tabungan">Savings</a> · <a href="#/tagihan">Bills</a> · <a href="#/kalkulator">Calculator</a> · <a href="#/laporan">Reports</a></p>
 </footer>
 <script type="module" src="./main.js"></script>
 </body>

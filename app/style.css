@@ -1,5 +1,5 @@
-/* AnggaranKu — anggaran rumah tangga Keluarga Santoso.
-   Palette: deep green (uang & tumbuh), warm paper background, amber accent.
+/* AnggaranKu — household budget for the Santoso Family.
+   Palette: deep green (money & growth), warm paper background, amber accent.
    System fonts only, no network requests. */
 
 :root {
@@ -18,7 +18,34 @@
   --radius: 14px;
 }
 
+/* ---- dark mode (choice saved in localStorage) ---- */
+[data-theme="dark"] {
+  --green: #5dbb8d;
+  --green-dark: #0e2a1e;
+  --green-soft: #173d2b;
+  --amber: #e8a33d;
+  --amber-soft: #3d2f10;
+  --paper: #121815;
+  --card: #1b241f;
+  --ink: #e8efe9;
+  --muted: #a7b8ab;
+  --line: #2e3d34;
+  --red: #f08070;
+  --red-soft: #40201c;
+  color-scheme: dark;
+}
+[data-theme="dark"] .hero { background: #14532f; }
+[data-theme="dark"] .bar { background: #2e3d34; }
+[data-theme="dark"] .form input, [data-theme="dark"] .form select,
+[data-theme="dark"] .filters input, [data-theme="dark"] .filters select { background: #16211b; color: var(--ink); }
+[data-theme="dark"] .topbar { background: #0a1f14; }
+[data-theme="dark"] .btn { background: var(--green-soft); color: #cdeeda; }
+[data-theme="dark"] .btn.primary { background: var(--green); color: #0c1f14; }
+[data-theme="dark"] .stat.warn .stat-value { color: var(--amber); }
+[data-theme="dark"] .lede { color: #c3d2c6; }
+
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
   margin: 0;
@@ -40,6 +67,17 @@ p { margin: 0 0 12px; }
 .muted { color: var(--muted); font-size: 0.92rem; }
 .lede { font-size: 1.05rem; color: #3c4a42; max-width: 62ch; }
 
+
+/* ---- inline SVG icons ---- */
+.ic { width: 1.05em; height: 1.05em; vertical-align: -0.18em; flex: 0 0 auto; }
+#nav a { display: inline-flex; align-items: center; gap: 6px; }
+#nav a .ic { width: 1em; height: 1em; }
+h2 .ic { margin-right: 2px; }
+.btn .ic { vertical-align: -0.2em; }
+.budget-icon .ic { width: 1.9rem; height: 1.9rem; color: var(--green); }
+.catrow-head a { display: inline-flex; align-items: center; gap: 6px; }
+td .ic { vertical-align: -0.2em; }
+
 /* ---- top bar ---- */
 .topbar { background: var(--green-dark); color: #fff; position: sticky; top: 0; z-index: 10; }
 .topbar-in { display: flex; align-items: center; gap: 18px; min-height: 56px; flex-wrap: wrap; }
@@ -52,6 +90,13 @@ p { margin: 0 0 12px; }
 }
 #nav a:hover { background: rgba(255,255,255,0.12); color: #fff; }
 #nav a.active { background: var(--amber); color: #2a1f05; }
+.theme-toggle {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.12); color: #d7e6dc; border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 999px; padding: 7px 12px; font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+}
+.theme-toggle:hover { background: rgba(255,255,255,0.2); color: #fff; }
+.theme-toggle .ic { width: 1em; height: 1em; }
 
 /* ---- layout ---- */
 main { padding: 28px 20px 40px; }
@@ -174,10 +219,54 @@ main { padding: 28px 20px 40px; }
 .footer { color: var(--muted); font-size: 0.9rem; padding-bottom: 36px; }
 .footer a { color: var(--muted); }
 
+
+/* ---- bills ---- */
+.bills-big { font-size: 2.1rem; font-weight: 800; color: var(--red); letter-spacing: -0.01em; line-height: 1.1; margin: 6px 0 4px; }
+.overdue-note { color: var(--red); font-weight: 700; }
+.overdue { color: var(--red); font-weight: 700; }
+.bill-list { list-style: none; margin: 0 0 12px; padding: 0; }
+.bill-list li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 0.95rem; }
+.bill-list li:first-child { border-top: none; }
+.pill { display: inline-block; font-size: 0.85rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+.pill.paid { background: var(--green-soft); color: var(--green-dark); }
+[data-theme="dark"] .pill.paid { color: #9be0b8; }
+.pill.due { background: var(--amber-soft); color: #7a4d00; }
+[data-theme="dark"] .pill.due { color: #f0c169; }
+.pill.overdue { background: var(--red-soft); color: var(--red); }
+
+/* ---- calculator ---- */
+.calc-form { grid-template-columns: 1fr; }
+.calc-teaser { display: flex; justify-content: space-between; gap: 10px; background: var(--green-soft); border-radius: 10px; padding: 12px 14px; margin: 10px 0; font-size: 0.98rem; }
+.calc-results { display: flex; flex-direction: column; }
+.calc-row { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.calc-row:first-child { border-top: none; }
+.calc-row.total { font-size: 1.15rem; }
+.calc-row.total strong { color: var(--green); font-size: 1.4rem; }
+
+/* ---- per-member plans ---- */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.member-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+.member-card h3 { margin: 0 0 4px; font-size: 1.05rem; }
+
+/* ---- transaction actions ---- */
+.actions { white-space: nowrap; }
+.btn-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--green-soft); color: var(--green-dark); border: 1px solid transparent;
+  border-radius: 8px; padding: 6px; cursor: pointer; margin-right: 4px;
+}
+.btn-icon:hover { background: #cfe5d8; }
+.btn-icon.danger { background: var(--red-soft); color: var(--red); }
+.btn-icon.danger:hover { filter: brightness(0.95); }
+.btn-icon .ic { width: 1em; height: 1em; }
+.btn.small { padding: 6px 12px; font-size: 0.88rem; }
+.form-btns { display: flex; gap: 10px; align-items: center; }
+
 /* ---- phone ---- */
 @media (max-width: 720px) {
   body { font-size: 15px; }
   .grid-2 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
   .stats { grid-template-columns: 1fr 1fr; }
   .stat { padding: 13px 14px; }
   .stat-value { font-size: 1.12rem; overflow-wrap: break-word; }
@@ -187,7 +276,9 @@ main { padding: 28px 20px 40px; }
   .form { grid-template-columns: 1fr; }
   .topbar-in { gap: 8px; padding-top: 8px; padding-bottom: 8px; }
   #nav a { padding: 6px 9px; font-size: 0.9rem; }
-  .tx th:nth-child(3), .tx td:nth-child(3) { display: none; }
+  .tx th:nth-child(4), .tx td:nth-child(4) { display: none; }
+  .theme-toggle span { display: none; }
+  .theme-toggle { padding: 7px 9px; }
   .chart-save { font-size: 0.72rem; }
   h1 { font-size: 1.45rem; }
 }
